@@ -1,0 +1,185 @@
+﻿Loaded 60 FAQs, 360 phrasings
+Eval set: 112 queries, 0 problems
+
+== Overall (default thresholds: high=0.55, low=0.25, margin=0.05) ==
+All queries
+  Top-1 / Top-3 retrieval accuracy :  66.7% /  86.5%   (in-scope n=96)
+  Answer precision / recall / F1   :  81.0% /  35.4% /  49.3%
+  Helpful (right answer or right suggestion):  81.2%
+  Out-of-scope rejected            :  62.5%   (n=16)
+  Wrong answers given              : 8
+  Response time per query: mean 8.0 ms, median 7.7 ms, p95 13.3 ms, max 15.9 ms
+
+By query type:
+  type             n   answered ok    top-1
+  exact            6        100.0%   100.0%
+  paraphrase      60         18.3%    53.3%
+  typo            14         57.1%    85.7%
+  short            8         87.5%   100.0%
+  long             8         25.0%    75.0%
+  out-of-scope    16         62.5%  (rejected)
+
+Misses and wrong answers (62):
+  [paraphrase] 'can you tell me where my shipment is right now'
+      expected FAQ001 | got status=suggest, best=FAQ030, conf=0.436
+  [paraphrase] 'I typed the wrong street name at checkout, can it be fixed'
+      expected FAQ003 | got status=suggest, best=FAQ017, conf=0.32
+  [paraphrase] 'I ordered something but no email came through'
+      expected FAQ004 | got status=suggest, best=FAQ054, conf=0.393
+  [paraphrase] 'my order page still shows the same status as three days ago'
+      expected FAQ005 | got status=suggest, best=FAQ001, conf=0.322
+  [paraphrase] 'how soon will my stuff get here'
+      expected FAQ006 | got status=suggest, best=FAQ013, conf=0.49
+  [paraphrase] 'what do you charge to send things to me'
+      expected FAQ007 | got status=suggest, best=FAQ011, conf=0.314
+  [paraphrase] 'can you send products to customers in Dubai'
+      expected FAQ008 | got status=suggest, best=FAQ012, conf=0.436
+  [paraphrase] 'is there a quicker shipping option'
+      expected FAQ009 | got status=answer, best=FAQ008, conf=0.607
+  [paraphrase] 'the app says my parcel was dropped off but there is nothing at my door'
+      expected FAQ010 | got status=suggest, best=FAQ010, conf=0.385
+  [paraphrase] 'walk me through sending an item back'
+      expected FAQ012 | got status=answer, best=FAQ044, conf=0.673
+  [paraphrase] 'how soon is the money returned after I send it back'
+      expected FAQ013 | got status=answer, best=FAQ011, conf=0.597
+  [paraphrase] 'can I swap this shirt for a larger one'
+      expected FAQ014 | got status=suggest, best=FAQ014, conf=0.362
+  [paraphrase] 'the box was crushed and the product inside is broken'
+      expected FAQ015 | got status=suggest, best=FAQ060, conf=0.441
+  [paraphrase] 'what forms of payment can I use'
+      expected FAQ016 | got status=suggest, best=FAQ050, conf=0.332
+  [paraphrase] 'is it risky to enter my card number here'
+      expected FAQ017 | got status=answer, best=FAQ051, conf=0.563
+  [paraphrase] 'my bank refused the transaction when I tried to pay'
+      expected FAQ018 | got status=suggest, best=FAQ018, conf=0.506
+  [paraphrase] "I have a promo and don't know where to type it"
+      expected FAQ020 | got status=suggest, best=FAQ020, conf=0.35
+  [paraphrase] "I'd like to make an account on your store"
+      expected FAQ021 | got status=answer, best=FAQ053, conf=0.585
+  [paraphrase] 'how can I change the phone number saved on my profile'
+      expected FAQ023 | got status=suggest, best=FAQ023, conf=0.523
+  [paraphrase] 'please permanently remove all my personal data from your site'
+      expected FAQ024 | got status=suggest, best=FAQ024, conf=0.318
+  [paraphrase] 'I keep getting promotional messages and want them to stop'
+      expected FAQ025 | got status=suggest, best=FAQ025, conf=0.474
+  [paraphrase] 'are the brands on your site the real thing'
+      expected FAQ026 | got status=suggest, best=FAQ026, conf=0.328
+  [paraphrase] 'how many months of coverage do electronics get'
+      expected FAQ027 | got status=suggest, best=FAQ027, conf=0.398
+  [paraphrase] 'my headphones died after six months, what do I do'
+      expected FAQ028 | got status=suggest, best=FAQ028, conf=0.501
+  [paraphrase] 'how can I tell whether something is available to buy'
+      expected FAQ029 | got status=suggest, best=FAQ029, conf=0.453
+  [paraphrase] 'what is the best way to reach your support team'
+      expected FAQ031 | got status=suggest, best=FAQ031, conf=0.481
+  [paraphrase] 'until what time is your team available'
+      expected FAQ032 | got status=suggest, best=FAQ029, conf=0.384
+  [paraphrase] 'can I come to your shop and buy in person'
+      expected FAQ034 | got status=suggest, best=FAQ034, conf=0.346
+  [paraphrase] 'where do I send my feedback about a bad experience'
+      expected FAQ035 | got status=suggest, best=FAQ035, conf=0.43
+  [paraphrase] 'where can I look at everything I have bought from you'
+      expected FAQ036 | got status=suggest, best=FAQ014, conf=0.338
+  [paraphrase] 'I need an invoice for my company accounting'
+      expected FAQ038 | got status=suggest, best=FAQ038, conf=0.352
+  [paraphrase] 'what if the thing I bought turns out to be unavailable later'
+      expected FAQ039 | got status=suggest, best=FAQ050, conf=0.33
+  [paraphrase] 'which shipping company brings the parcels'
+      expected FAQ040 | got status=suggest, best=FAQ040, conf=0.374
+  [paraphrase] 'can I request that it arrives on a Friday afternoon'
+      expected FAQ041 | got status=suggest, best=FAQ006, conf=0.444
+  [paraphrase] 'what happens when I am out and the courier rings the bell'
+      expected FAQ042 | got status=suggest, best=FAQ039, conf=0.388
+  [paraphrase] 'will I be charged for the label when I send something back'
+      expected FAQ044 | got status=suggest, best=FAQ011, conf=0.434
+  [paraphrase] 'my aunt bought me this and I want to give it back'
+      expected FAQ045 | got status=suggest, best=FAQ046, conf=0.472
+  [paraphrase] 'can I get credit for future purchases instead of my money back'
+      expected FAQ047 | got status=answer, best=FAQ013, conf=0.563
+  [paraphrase] 'does the listed price already cover tax'
+      expected FAQ048 | got status=suggest, best=FAQ048, conf=0.322
+  [paraphrase] 'I see two payments on my bank statement for the same purchase'
+      expected FAQ049 | got status=suggest, best=FAQ048, conf=0.293
+  [paraphrase] 'can I pay a little each month'
+      expected FAQ050 | got status=suggest, best=FAQ050, conf=0.462
+  [paraphrase] 'I received a ShopEase voucher, how do I use it'
+      expected FAQ051 | got status=suggest, best=FAQ051, conf=0.48
+  [paraphrase] 'do I have to sign up before I can buy'
+      expected FAQ052 | got status=suggest, best=FAQ052, conf=0.588
+  [paraphrase] 'can you wrap my purchase nicely with a card'
+      expected FAQ055 | got status=suggest, best=FAQ048, conf=0.36
+  [paraphrase] 'I want to buy fifty units for my office'
+      expected FAQ056 | got status=suggest, best=FAQ043, conf=0.373
+  [paraphrase] 'where do I get the care guide for this jacket'
+      expected FAQ057 | got status=suggest, best=FAQ030, conf=0.308
+  [paraphrase] 'do you have an app I can install'
+      expected FAQ058 | got status=suggest, best=FAQ058, conf=0.488
+  [paraphrase] 'can I get help in Spanish'
+      expected FAQ059 | got status=suggest, best=FAQ013, conf=0.372
+  [paraphrase] 'your site keeps showing an error when I open the cart'
+      expected FAQ060 | got status=suggest, best=FAQ032, conf=0.276
+  [typo] 'wher is my ordr'
+      expected FAQ001 | got status=suggest, best=FAQ001, conf=0.272
+  [typo] 'how do i cancle my order'
+      expected FAQ002 | got status=answer, best=FAQ001, conf=0.724
+  [typo] 'chnage my delivery adress'
+      expected FAQ003 | got status=suggest, best=FAQ003, conf=0.467
+  [typo] 'wat is the shiping cost'
+      expected FAQ007 | got status=suggest, best=FAQ007, conf=0.626
+  [typo] 'can i exchage for a diffrent size'
+      expected FAQ014 | got status=answer, best=FAQ030, conf=0.631
+  [typo] 'how to delet my acount'
+      expected FAQ024 | got status=suggest, best=FAQ024, conf=0.277
+  [short] 'tracking'
+      expected FAQ001 | got status=suggest, best=FAQ001, conf=0.556
+  [long] 'Hi there, I ordered a pair of shoes last week and I am wondering how I can see where the package is at the moment'
+      expected FAQ001 | got status=suggest, best=FAQ001, conf=0.356
+  [long] 'Hello, I received my parcel yesterday but the item inside is the wrong colour and I would like to know what my options are'
+      expected FAQ015 | got status=suggest, best=FAQ015, conf=0.351
+  [long] 'I have been trying to pay for my order for the last twenty minutes but my card keeps getting declined, can you help me'
+      expected FAQ018 | got status=suggest, best=FAQ018, conf=0.44
+  [long] 'My sister bought me a jacket from your store as a gift and I would like to send it back, how does that work'
+      expected FAQ045 | got status=suggest, best=FAQ011, conf=0.534
+  [long] 'Could you please tell me how many business days it usually takes for the refund to appear in my bank account after you get my return'
+      expected FAQ013 | got status=suggest, best=FAQ013, conf=0.449
+  [long] 'I created an account last year but I cannot remember the password and the login page keeps saying it is wrong'
+      expected FAQ022 | got status=suggest, best=FAQ021, conf=0.483
+
+== Edge cases (must not crash) ==
+  ''                                 -> status=empty, conf=0.0
+  '   '                              -> status=empty, conf=0.0
+  '???'                              -> status=empty, conf=0.0
+  'a'                                -> status=fallback, conf=0.054
+  '!!!!!!'                           -> status=empty, conf=0.0
+  'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'   -> status=fallback, conf=0.0
+  'asdkjh qwezxc'                    -> status=fallback, conf=0.087
+  '12345'                            -> status=fallback, conf=0.0
+  '\U0001f600\U0001f600'             -> status=empty, conf=0.0
+  '<script>alert(1)</script>'        -> status=fallback, conf=0.069
+
+== Lemmatization vs stemming (default thresholds, all queries) ==
+  mode       top-1   top-3  precision   recall      F1  oos rej.
+  lemma      66.7%   86.5%      81.0%    35.4%   49.3%     62.5%
+  stem       66.7%   86.5%      81.4%    36.5%   50.4%     62.5%
+
+== Threshold tuning (dev = even-numbered queries, test = odd-numbered) ==
+  Step 1, best (HIGH, MARGIN) on dev by F1:
+    high=0.40 margin=0.00  F1= 61.2% precision= 70.3% recall= 54.2% oos rej.= 75.0%
+    high=0.45 margin=0.00  F1= 58.2% precision= 74.2% recall= 47.9% oos rej.= 75.0%
+    high=0.40 margin=0.03  F1= 56.8% precision= 69.7% recall= 47.9% oos rej.= 75.0%
+    high=0.40 margin=0.05  F1= 55.0% precision= 68.8% recall= 45.8% oos rej.= 75.0%
+    high=0.45 margin=0.03  F1= 54.5% precision= 72.4% recall= 43.8% oos rej.= 75.0%
+  Step 2, LOW on dev (balance = mean of helpful and oos rejected):
+    low=0.15  balance= 71.9% helpful= 68.8% oos rej.= 75.0%
+    low=0.20  balance= 71.9% helpful= 68.8% oos rej.= 75.0%
+    low=0.25  balance= 71.9% helpful= 68.8% oos rej.= 75.0%
+    low=0.30  balance= 70.8% helpful= 66.7% oos rej.= 75.0%
+    low=0.35  balance= 66.7% helpful= 58.3% oos rej.= 75.0%
+
+  Held-out TEST half:
+                                F1  precision   recall  helpful  oos rej.
+    current 0.55/0.25/0.05   55.1%      90.5%    39.6%    83.3%     50.0%
+    tuned 0.4/0.25/0.0       58.5%      70.6%    50.0%    79.2%     50.0%
+
+  Each half has only about 56 queries, so differences of a few points are noise.
+  Adopt the tuned values only if the TEST half is clearly better.

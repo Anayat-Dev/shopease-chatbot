@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopEase Support</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="chat-header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <div>
+          <h1>ShopEase Assistant</h1>
+          <p class="status"><span class="dot" aria-hidden="true"></span>Online &middot; Automated assistant</p>
+        </div>
+      </div>
+
+      <button id="restart" class="ghost-btn" type="button" title="Restart conversation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        <span>Restart</span>
+      </button>
+    </header>
+
+  <link rel="icon" href="data:,">
+    <main id="messages" class="messages" role="log" aria-live="polite" aria-label="Conversation"></main>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <label class="sr-only" for="input">Type your question</label>
+      <input id="input" class="input" type="text" maxlength="500"
+             placeholder="Type your question..." enterkeyhint="send">
+      <button id="send" class="send" type="submit" aria-label="Send message" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+    <p class="disclaimer">Automated FAQ assistant. Answers come from sample data for academic demonstration.</p>
+
+  </div>
+  <script src="/static/script.js"></script>
+</body>
+</html>

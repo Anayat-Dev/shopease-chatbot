@@ -1,0 +1,433 @@
+{
+  "store": "ShopEase",
+  "disclaimer": "SAMPLE DATA: all policies below are fictional and for academic demonstration only. They are not verified business information.",
+  "faqs": [
+    {
+      "id": "FAQ001",
+      "category": "Orders & Tracking",
+      "question": "How can I track my order?",
+      "answer": "Open the tracking link in your shipping confirmation email, or go to My Orders and select your order. You'll see live status updates there. If you have your order number (e.g. SE-123456), share it and I can point you to the right place.",
+      "variants": ["where is my order", "track my package", "order tracking status", "how do I check where my parcel is", "tracking number help"]
+    },
+    {
+      "id": "FAQ002",
+      "category": "Orders & Tracking",
+      "question": "How do I cancel my order?",
+      "answer": "Orders can be cancelled within 1 hour of placing them. Go to My Orders, select the order and tap Cancel. After that window the order may already be packed, so you'd need to return it once delivered.",
+      "variants": ["cancel my order", "I want to cancel my purchase", "can I cancel an order I just placed", "stop my order", "undo my order"]
+    },
+    {
+      "id": "FAQ003",
+      "category": "Orders & Tracking",
+      "question": "Can I change my shipping address after placing an order?",
+      "answer": "Address changes are possible within 1 hour of ordering, before the order is packed. Contact support with your order number and the new address as soon as possible.",
+      "variants": ["change delivery address", "I entered the wrong address", "update shipping address on my order", "edit address after purchase", "send my order to a different address"]
+    },
+    {
+      "id": "FAQ004",
+      "category": "Orders & Tracking",
+      "question": "I didn't receive an order confirmation email. What should I do?",
+      "answer": "Check your spam or promotions folder first. Confirmations usually arrive within 15 minutes. If nothing is there, check My Orders to confirm the order went through, or contact support with the email you used.",
+      "variants": ["no confirmation email", "where is my order confirmation", "didn't get email after ordering", "order confirmation not received", "never got a receipt email"]
+    },
+
+    {
+      "id": "FAQ005",
+      "category": "Orders & Tracking",
+      "question": "Why hasn't my order status updated?",
+      "answer": "Statuses can take up to 24 hours to refresh after a carrier scan. If there has been no update for more than 3 business days, contact support with your order number and we'll investigate.",
+      "variants": ["order stuck on processing", "tracking not updating", "my order status hasn't changed", "order has been processing for days", "no tracking updates"]
+    },
+    {
+      "id": "FAQ006",
+      "category": "Shipping",
+      "question": "How long does delivery take?",
+      "answer": "Standard delivery takes 3-5 business days within the country. Orders are processed within 1 business day. Remote areas may take 1-2 extra days.",
+      "variants": ["delivery time", "when will my order arrive", "how many days for shipping", "how long until I get my package", "estimated delivery date"]
+    },
+    {
+      "id": "FAQ007",
+      "category": "Shipping",
+      "question": "How much does shipping cost?",
+      "answer": "Standard shipping is a flat $5. Orders over $50 qualify for free standard shipping. Express delivery is $12.",
+      "variants": ["shipping fee", "delivery charges", "is shipping free", "free delivery minimum order", "how much do you charge for delivery"]
+    },
+    {
+      "id": "FAQ008",
+      "category": "Shipping",
+      "question": "Do you ship internationally?",
+      "answer": "Yes, we ship to selected countries. International delivery takes 7-14 business days and the cost is calculated at checkout. Customs duties and taxes are the buyer's responsibility.",
+      "variants": ["ship overseas", "do you deliver abroad", "international shipping options", "can I order from another country", "shipping outside the country"]
+    },
+    {
+      "id": "FAQ009",
+      "category": "Shipping",
+      "question": "Do you offer express delivery?",
+
+      "answer": "Yes. Choose Express at checkout for 1-2 business day delivery at $12. Orders placed before 2 PM are dispatched the same day.",
+      "variants": ["fast shipping", "next day delivery", "urgent delivery option", "can I get my order faster", "same day dispatch"]
+    },
+    {
+      "id": "FAQ010",
+      "category": "Shipping",
+      "question": "My tracking says delivered but I haven't received my package.",
+      "answer": "Please check with neighbours and around your property, then wait 24 hours as carriers sometimes scan early. If it still hasn't arrived, contact support with your order number and we'll open a carrier investigation.",
+      "variants": ["package marked delivered but missing", "parcel not received but shows delivered", "delivery says complete but nothing arrived", "lost package", "where is my delivered order"]
+    },
+    {
+      "id": "FAQ011",
+      "category": "Returns & Refunds",
+      "question": "What is your return policy?",
+      "answer": "You can return most items within 30 days of delivery if they are unused and in original packaging. Final-sale and personal-care items are not returnable.",
+      "variants": ["can I return items", "how many days to return", "do you accept returns", "return window", "what can I send back"]
+    },
+    {
+      "id": "FAQ012",
+      "category": "Returns & Refunds",
+      "question": "How do I return an item?",
+      "answer": "Go to My Orders, choose the item and select Return. Print the prepaid label, pack the item in its original packaging and drop it at the carrier. You'll get a confirmation when we receive it.",
+      "variants": ["start a return", "how to send back a product", "return process steps", "I want to return my order", "return label"]
+    },
+    {
+      "id": "FAQ013",
+      "category": "Returns & Refunds",
+      "question": "How long do refunds take?",
+      "answer": "Refunds are issued within 5-7 business days after we receive and inspect your return. The money goes back to your original payment method, and your bank may need a few extra days to post it.",
+      "variants": ["when will I get my refund", "refund processing time", "where is my money back", "how many days for a refund", "refund hasn't arrived"]
+    },
+    {
+
+      "id": "FAQ014",
+      "category": "Returns & Refunds",
+      "question": "Can I exchange an item for a different size or colour?",
+      "answer": "Yes. Start a return from My Orders and select Exchange, then choose the new size or colour. Exchanges are subject to stock availability and the same 30-day window.",
+      "variants": ["swap for another size", "exchange my product", "wrong size can I change it", "change colour of item I bought", "replace with a different variant"]
+    },
+    {
+      "id": "FAQ015",
+      "category": "Returns & Refunds",
+      "question": "What if I received a damaged or wrong item?",
+      "answer": "We're sorry about that. Contact support within 7 days of delivery with your order number and a photo of the item. We'll send a replacement or issue a full refund, with no return shipping cost to you.",
+      "variants": ["item arrived broken", "received the wrong product", "my order is damaged", "defective item delivered", "product not as described"]
+    },
+    {
+      "id": "FAQ016",
+      "category": "Payments",
+      "question": "What payment methods do you accept?",
+      "answer": "We accept Visa, Mastercard, bank transfer, popular digital wallets and cash on delivery in eligible areas.",
+      "variants": ["accepted payment options", "can I pay with a credit card", "which cards do you take", "do you accept debit cards", "ways to pay"]
+    },
+    {
+      "id": "FAQ017",
+      "category": "Payments",
+      "question": "Is it safe to pay on your website?",
+      "answer": "Yes. All payments are encrypted over HTTPS and processed by a certified payment provider. We never store your full card details.",
+      "variants": ["is checkout secure", "are my card details safe", "is payment protected", "can I trust your payment page", "do you store my card information"]
+    },
+    {
+      "id": "FAQ018",
+      "category": "Payments",
+      "question": "Why was my payment declined?",
+      "answer": "Common causes are incorrect card details, insufficient funds, or a bank security block. Double-check your details and try again, or contact your bank. You can also try another payment method.",
+
+      "variants": ["card declined", "payment failed at checkout", "my transaction was rejected", "why won't my card work", "payment not going through"]
+    },
+    {
+      "id": "FAQ019",
+      "category": "Payments",
+      "question": "Do you offer cash on delivery?",
+      "answer": "Yes, cash on delivery is available in eligible areas for orders up to $200. A $2 handling fee applies. Select Cash on Delivery at checkout if it's offered for your address.",
+      "variants": ["COD available", "pay when the order arrives", "can I pay cash at delivery", "pay on delivery option", "cash payment on receiving"]
+    },
+    {
+      "id": "FAQ020",
+      "category": "Payments",
+      "question": "How do I use a discount code?",
+      "answer": "Enter your code in the Promo Code box at checkout and tap Apply. Codes can't be combined, and each has its own expiry and minimum order rules.",
+      "variants": ["apply promo code", "where do I enter a coupon", "voucher code not working", "redeem a discount", "how to use a coupon"]
+    },
+    {
+      "id": "FAQ021",
+      "category": "Account",
+      "question": "How do I create an account?",
+      "answer": "Tap Sign Up at the top of the page, enter your name, email and a password, then confirm your email address. You can also check out as a guest.",
+      "variants": ["sign up", "register an account", "make a new profile", "how to join", "open an account"]
+    },
+    {
+      "id": "FAQ022",
+      "category": "Account",
+      "question": "I forgot my password. How do I reset it?",
+      "answer": "On the login page choose Forgot Password, enter your email and follow the reset link we send. The link expires after 30 minutes.",
+      "variants": ["reset password", "can't log in", "lost my password", "change my password", "password recovery"]
+    },
+    {
+      "id": "FAQ023",
+
+      "category": "Account",
+      "question": "How do I update my email address or saved addresses?",
+      "answer": "Log in and go to Account Settings. From there you can edit your email, phone number and saved delivery addresses.",
+      "variants": ["change my email", "edit profile details", "update my phone number", "add a new delivery address", "modify account information"]
+    },
+    {
+      "id": "FAQ024",
+      "category": "Account",
+      "question": "How do I delete my account?",
+      "answer": "Go to Account Settings > Privacy > Delete Account, or contact support. Deletion is permanent and removes your order history and saved details.",
+      "variants": ["close my account", "remove my profile", "deactivate account", "erase my data", "I want to delete my account permanently"]
+    },
+    {
+      "id": "FAQ025",
+      "category": "Account",
+      "question": "How do I unsubscribe from marketing emails?",
+      "answer": "Click Unsubscribe at the bottom of any marketing email, or turn off promotional emails in Account Settings > Notifications. Order updates will still be sent.",
+      "variants": ["stop promotional emails", "too many emails from you", "opt out of newsletters", "unsubscribe from mailing list", "stop sending me offers"]
+    },
+    {
+      "id": "FAQ026",
+      "category": "Products & Warranty",
+      "question": "Are your products authentic?",
+      "answer": "Yes. All ShopEase products are sourced directly from brands or authorised distributors, and we stand behind their authenticity.",
+      "variants": ["are items genuine", "do you sell original products", "is this a fake or original", "are your goods real", "authentic brand guarantee"]
+    },
+    {
+      "id": "FAQ027",
+      "category": "Products & Warranty",
+      "question": "Do products come with a warranty?",
+      "answer": "Electronics carry a 12-month warranty against manufacturing defects. Other categories follow the manufacturer's warranty where applicable. The warranty period is shown on each product page.",
+      "variants": ["is there a guarantee", "how long is the warranty", "warranty coverage", "does this item have a warranty", "product guarantee period"]
+
+    },
+    {
+      "id": "FAQ028",
+      "category": "Products & Warranty",
+      "question": "How do I make a warranty claim?",
+      "answer": "Contact support with your order number, a description of the defect and clear photos or a short video. If the claim is approved, we'll repair, replace or refund the item.",
+      "variants": ["my product stopped working", "claim warranty on an item", "item is faulty after a few months", "repair under warranty", "defective product warranty"]
+    },
+    {
+      "id": "FAQ029",
+      "category": "Products & Warranty",
+      "question": "How do I know if an item is in stock?",
+      "answer": "Stock status is shown on each product page. If an item is sold out, tap Notify Me and we'll email you when it's back.",
+      "variants": ["is this product available", "item out of stock", "when will it be restocked", "check availability", "sold out notify me"]
+    },
+    {
+      "id": "FAQ030",
+      "category": "Products & Warranty",
+      "question": "How do I find the right size?",
+      "answer": "Each product page has a Size Guide with measurements. If you're between sizes, we recommend sizing up. Exchanges for size are free within 30 days.",
+      "variants": ["size chart", "what size should I order", "sizing help", "does it run small or large", "measurement guide"]
+    },
+    {
+      "id": "FAQ031",
+      "category": "Contact & Support",
+      "question": "How can I contact customer support?",
+      "answer": "You can reach us through this chat, by email at support@shopease.example, or by phone at +00 000 0000000. Please keep your order number handy.",
+      "variants": ["contact details", "support email", "customer service phone number", "how do I reach you", "get in touch with the team"]
+    },
+    {
+      "id": "FAQ032",
+      "category": "Contact & Support",
+
+      "question": "What are your customer support hours?",
+      "answer": "Our human support team is available Monday to Saturday, 9 AM to 8 PM. This chatbot is available 24/7.",
+      "variants": ["when is support open", "customer service timing", "working hours", "are you open on weekends", "what time can I call"]
+    },
+    {
+      "id": "FAQ033",
+      "category": "Contact & Support",
+      "question": "Can I talk to a human agent?",
+      "answer": "Of course. Choose Talk to an Agent and I'll pass your conversation to our support team. During support hours you'll usually get a reply within a few minutes.",
+      "variants": ["speak to a real person", "connect me to an agent", "I need a human", "transfer to customer service", "live agent please"]
+    },
+    {
+      "id": "FAQ034",
+      "category": "Contact & Support",
+      "question": "Do you have a physical store?",
+      "answer": "ShopEase is an online-only store, so we don't have walk-in shops. Our warehouse isn't open to the public, but our support team is happy to help online.",
+      "variants": ["where is your shop located", "can I visit your store", "do you have a showroom", "store address", "pick up in person"]
+    },
+    {
+      "id": "FAQ035",
+      "category": "Contact & Support",
+      "question": "How do I make a complaint or give feedback?",
+      "answer": "We'd love to hear from you. Use the feedback buttons in this chat, or email feedback@shopease.example. Complaints are acknowledged within 2 business days.",
+      "variants": ["file a complaint", "I want to report a problem", "leave a review about service", "share my experience", "unhappy with service"]
+    },
+        {
+      "id": "FAQ036",
+      "category": "Orders & Tracking",
+      "question": "How do I view my order history?",
+      "answer": "Log in and open My Orders to see all your past and current orders, with their status and invoices.",
+      "variants": ["see my previous orders", "past purchases list", "where can I find my old orders", "check what I ordered before", "order history page"]
+    },
+    {
+      "id": "FAQ037",
+      "category": "Orders & Tracking",
+      "question": "Can I add items to an order I already placed?",
+      "answer": "Items can't be added to an existing order. Place a new order for the extra items. If your first order is still within the 1-hour window, you can cancel it and reorder everything together to save on shipping.",
+      "variants": ["add another product to my order", "forgot to include an item", "can I add more things after checkout", "combine two orders", "put one more item in my order"]
+    },
+    {
+      "id": "FAQ038",
+      "category": "Orders & Tracking",
+      "question": "How do I get an invoice or receipt for my order?",
+      "answer": "Your invoice is attached to your order confirmation email and also available in My Orders under Invoice. Guest customers can request one from support with their order number.",
+      "variants": ["download my invoice", "I need a receipt for my purchase", "tax invoice for my order", "proof of purchase", "bill copy for my order"]
+    },
+    {
+      "id": "FAQ039",
+      "category": "Orders & Tracking",
+      "question": "What happens if an item in my order goes out of stock?",
+      "answer": "If an item becomes unavailable after you order, we'll email you within 1 business day. You can wait for it to be restocked, choose a similar item, or get a full refund for that item.",
+      "variants": ["item unavailable after I paid", "product sold out after ordering", "part of my order is cancelled", "you ran out of my item", "order item no longer in stock"]
+    },
+    {
+      "id": "FAQ040",
+      "category": "Shipping",
+      "question": "Which courier or carrier do you use?",
+      "answer": "We ship with trusted national carriers. The carrier name and tracking link are in your shipping confirmation email.",
+      "variants": ["who delivers my package", "which delivery company do you work with", "shipping partner name", "courier service used", "what carrier will bring my order"]
+    },
+    {
+      "id": "FAQ041",
+      "category": "Shipping",
+      "question": "Can I choose a delivery date or time slot?",
+      "answer": "Scheduled delivery slots aren't available at the moment. You can add delivery notes at checkout, and the courier will call you if they need directions.",
+      "variants": ["pick a delivery day", "deliver on a specific date", "choose when my parcel arrives", "morning delivery only", "set a time window for delivery"]
+    },
+    {
+      "id": "FAQ042",
+      "category": "Shipping",
+      "question": "What if I'm not home when the courier arrives?",
+      "answer": "The courier will usually try up to 2 more times and may leave a notice. If all attempts fail, the package comes back to us and we'll contact you to arrange re-delivery, which may carry a shipping fee.",
+      "variants": ["missed the delivery", "nobody was at home for the package", "courier couldn't deliver", "failed delivery attempt", "can someone else receive my parcel"]
+    },
+    {
+      "id": "FAQ043",
+      "category": "Shipping",
+      "question": "Do you deliver to PO boxes?",
+      "answer": "We can't deliver to PO boxes because couriers need a street address and a phone number. Please use a home, work or other staffed address.",
+      "variants": ["ship to a post office box", "is a PO box address accepted", "deliver to a mailbox", "send to a P.O. box", "can I use a postal box as my address"]
+    },
+    {
+      "id": "FAQ044",
+      "category": "Returns & Refunds",
+      "question": "Who pays for return shipping?",
+      "answer": "Return shipping is free for damaged, defective or wrong items. For other returns, the prepaid label costs $4, which is deducted from your refund.",
+      "variants": ["return postage cost", "do I pay to send an item back", "is the return label free", "who covers return delivery fees", "cost of returning a product"]
+    },
+    {
+      "id": "FAQ045",
+      "category": "Returns & Refunds",
+      "question": "Can I return an item I received as a gift?",
+      "answer": "Yes. Gift returns are accepted within 30 days of delivery with the order number. The refund goes to the buyer's payment method, or you can ask for store credit instead.",
+      "variants": ["return a present someone bought me", "gift recipient return", "send back a gift item", "I was given this as a gift and want to return it", "gift exchange or refund"]
+    },
+    {
+      "id": "FAQ046",
+      "category": "Returns & Refunds",
+      "question": "Will I get my shipping fee refunded?",
+      "answer": "The original shipping fee is refunded only if the return is due to our error, such as a damaged, defective or wrong item. Otherwise only the item price is refunded.",
+      "variants": ["refund of delivery charges", "do you give back the shipping cost", "are shipping fees returnable", "delivery fee refund on return", "get my postage money back"]
+    },
+    {
+      "id": "FAQ047",
+      "category": "Returns & Refunds",
+      "question": "Can I get store credit instead of a refund?",
+      "answer": "Yes, you can choose store credit when you start the return. It is issued within 2 business days of us receiving the item and stays valid for 12 months.",
+      "variants": ["refund as credit", "keep the money as store balance", "wallet credit instead of cash back", "credit note for my return", "convert my refund to store credit"]
+    },
+    {
+      "id": "FAQ048",
+      "category": "Payments",
+      "question": "Are taxes included in the price?",
+      "answer": "Prices shown at checkout include applicable taxes. The final total is displayed on the review page before you pay.",
+      "variants": ["is VAT included", "do you charge sales tax", "tax on my purchase", "are there hidden taxes", "price with tax or without"]
+    },
+    {
+      "id": "FAQ049",
+      "category": "Payments",
+      "question": "I was charged twice for my order. What should I do?",
+      "answer": "A pending authorisation can look like a second charge and usually disappears within 3-5 business days. If both payments completed, contact support with your order number and we'll refund the duplicate.",
+      "variants": ["double charge on my card", "paid two times for one order", "duplicate payment", "money deducted twice", "billed more than once"]
+    },
+    {
+      "id": "FAQ050",
+      "category": "Payments",
+      "question": "Can I pay in installments?",
+      "answer": "Installment plans aren't available right now. You can pay by card, bank transfer, digital wallet or cash on delivery.",
+      "variants": ["pay in monthly parts", "buy now pay later", "split my payment", "easy payment plan", "pay over several months"]
+    },
+    {
+      "id": "FAQ051",
+      "category": "Payments",
+      "question": "Do you accept gift cards?",
+      "answer": "Yes. Enter your ShopEase gift card code in the Gift Card box at checkout. A gift card can be combined with one other payment method but not with a discount code.",
+      "variants": ["use a gift voucher", "redeem a gift card", "pay with gift card balance", "where do I put my gift card number", "do gift certificates work"]
+    },
+    {
+      "id": "FAQ052",
+      "category": "Account",
+      "question": "Can I place an order without creating an account?",
+      "answer": "Yes, you can check out as a guest. Creating an account lets you track orders, save addresses and reorder faster.",
+      "variants": ["guest checkout", "order without signing up", "do I need to register to buy", "buy as a visitor", "purchase with no account"]
+    },
+    {
+      "id": "FAQ053",
+      "category": "Account",
+      "question": "How do I make my account more secure?",
+      "answer": "Use a strong, unique password and turn on two-step verification in Account Settings > Security. We will never ask for your password in chat or by email.",
+      "variants": ["enable two factor authentication", "protect my account from hackers", "add extra login security", "someone may have accessed my account", "secure my login"]
+    },
+    {
+      "id": "FAQ054",
+      "category": "Account",
+      "question": "I didn't get the password reset email. What now?",
+      "answer": "Check your spam folder and make sure you entered the email used for your account. The email can take up to 10 minutes. If it still doesn't arrive, request a new link or contact support.",
+      "variants": ["reset link not arriving", "no email to change my password", "password reset mail missing", "forgot password email never came", "can't find the reset message"]
+    },
+    {
+      "id": "FAQ055",
+      "category": "Products & Warranty",
+      "question": "Do you offer gift wrapping?",
+      "answer": "Yes. Gift wrapping is $3 per item and can be selected at checkout, where you can also add a gift message.",
+      "variants": ["wrap my order as a present", "can you add a gift message", "gift packaging option", "send it as a gift", "present wrapping service"]
+    },
+    {
+      "id": "FAQ056",
+      "category": "Products & Warranty",
+      "question": "Do you offer bulk or wholesale orders?",
+      "answer": "For orders of 20 or more units we offer bulk pricing. Email wholesale@shopease.example with the products and quantities and we'll reply within 2 business days.",
+      "variants": ["buy in large quantities", "wholesale pricing", "discount for bulk purchase", "corporate order of many items", "ordering in volume"]
+    },
+    {
+      "id": "FAQ057",
+      "category": "Products & Warranty",
+      "question": "Where can I find product care instructions or manuals?",
+      "answer": "Care instructions and manuals are listed in the Details tab of each product page. If you can't find one, contact support with the product name.",
+      "variants": ["user manual for my item", "how do I clean this product", "washing instructions", "instruction booklet download", "usage guide for my purchase"]
+    },
+    {
+      "id": "FAQ058",
+      "category": "Contact & Support",
+      "question": "Do you have a mobile app?",
+      "answer": "ShopEase doesn't have a mobile app yet. Our website works on phones and tablets, and you can add it to your home screen for quick access.",
+      "variants": ["is there an app for android", "download your iPhone app", "shop from my phone", "ShopEase application", "app store link"]
+    },
+    {
+      "id": "FAQ059",
+      "category": "Contact & Support",
+      "question": "Do you offer support in other languages?",
+      "answer": "Support is currently available in English only. We're working on adding more languages.",
+      "variants": ["speak another language", "customer service in my language", "is support available in Urdu", "multilingual help", "translate the chat"]
+    },
+    {
+      "id": "FAQ060",
+      "category": "Contact & Support",
+      "question": "How do I report a problem with the website?",
+      "answer": "Email support@shopease.example with a screenshot, the page you were on and your browser or device. This helps us fix it faster.",
+      "variants": ["website not loading", "the site is broken", "error at checkout page", "button doesn't work on your site", "report a bug"]
+    }
+  ]
+}
