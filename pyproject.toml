@@ -2,7 +2,7 @@
 name = "shopease-chatbot"
 version = "0.1.0"
 description = "Retrieval-based FAQ chatbot (sample data)"
-requires-python = ">=3.14"
+requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi==0.162.5",
     "uvicorn==0.54.0",
