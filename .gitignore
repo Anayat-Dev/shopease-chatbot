@@ -5,3 +5,4 @@ __pycache__/
 logs/
 .vercel/
 .env
+data/orders.db

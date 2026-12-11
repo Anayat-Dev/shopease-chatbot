@@ -5,14 +5,16 @@ Conversation layer for the ShopEase FAQ bot.
 Order of checks:
   1. handover request        -> simulated ticket
   2. goodbye / thanks / greeting (only when the WHOLE message is that)
-  3. FAQ engine, with the last topic as context for short follow-ups
-  4. order-number note, or "order noted" when only an order number was sent
+  3. live order lookup ("track SE-123456"), verified with the order's email
+  4. FAQ engine, with the last topic as context for short follow-ups
 
 Stateless: everything needed arrives in the request (history, last_topic).
 """
 import random
 import re
 
+from backend import order_flow
+from backend.orders import get_store
 from backend.storage import append_log
 from nlp.engine import FAQEngine
 from nlp.preprocessing import clean_text, extract_entities, preprocess
@@ -21,8 +23,6 @@ from nlp.preprocessing import clean_text, extract_entities, preprocess
 engine = FAQEngine()
 
 HANDOVER_FAQ_ID = "FAQ033"                     # "Can I talk to a human agent?"
-ORDER_CATEGORIES = {"Orders & Tracking", "Shipping", "Returns & Refunds"}
-ORDER_SHORTCUTS = ["FAQ001", "FAQ002", "FAQ003", "FAQ012"]   # track, cancel, address, return
 
 REPLIES = {
     "suggest": "I'm not completely sure I understood. Did you mean one of these?",
@@ -114,7 +114,7 @@ def _response(reply, status, topic, **extra):
         "reply": reply, "status": status, "confidence": 0.0, "matched": None,
         "suggestions": [], "entities": {"order_ids": [], "emails": []},
         "topic": topic, "offer_handover": False, "ticket": None,
-        "context_used": False,
+        "context_used": False, "order": None,
     }
     base.update(extra)
     return base
@@ -171,10 +171,18 @@ def get_reply(message, history=None, last_topic=None):
         topic = None if intent == "goodbye" else last_topic
         return _response(REPLIES[intent], intent, topic)
 
+    # ---- live order lookup (order number + email, see backend/order_flow.py)
+    order_reply = order_flow.handle(message, history, get_store)
+    if order_reply:
+        order_id = order_reply.pop("order_id", None)
+        reply = order_reply.pop("reply")
+        status = order_reply.pop("status")
+        entities = {"order_ids": [order_id] if order_id else [], "emails": []}
+        return _response(reply, status, last_topic, entities=entities, **order_reply)
+
     use_context = bool(last_topic) and is_followup(message)
     result = engine.match(message, context_id=last_topic if use_context else None)
     status = result["status"]
-    order_ids = entities["order_ids"]
 
     if status == "answer":
         matched = result["matched"]
@@ -182,26 +190,17 @@ def get_reply(message, history=None, last_topic=None):
             return _handover(history, entities, last_topic)
 
         reply = result["answer"]
-        if order_ids and matched["category"] in ORDER_CATEGORIES:
-            reply = (f"Thanks for sharing order {order_ids[0]}. I can't look up live "
-                     "order details in this demo, so here is how to handle it:\n\n" + reply)
+        if "track" in matched["question"].lower():     # tracking FAQ: offer the live lookup
+            reply += ("\n\nTip: send me your order number (for example SE-123456) and I will "
+                      "check its status live.")
         return _response(reply, "answer", matched["id"],
                          confidence=result["confidence"], matched=matched,
                          suggestions=result["suggestions"], entities=entities,
                          context_used=result["context_applied"])
-
-    if status == "empty" and order_ids:               # only an order number was sent
-        shortcuts = [engine.faqs[engine.index_of[i]] for i in ORDER_SHORTCUTS
-                     if i in engine.index_of]
-        reply = (f"Thanks, I've noted order {order_ids[0]}. I can't look up live order "
-                 "details in this demo, but I can explain how to track, cancel, "
-                 "change the address of, or return an order. What would you like to do?")
-        return _response(reply, "order_noted", last_topic, entities=entities,
-                         suggestions=[{"id": f["id"], "question": f["question"],
-                                       "category": f["category"]} for f in shortcuts])
 
     return _response(REPLIES[status], status, last_topic,
                      confidence=result["confidence"],
                      suggestions=result["suggestions"], entities=entities,
                      offer_handover=(status == "fallback"),
                      context_used=result["context_applied"])
+

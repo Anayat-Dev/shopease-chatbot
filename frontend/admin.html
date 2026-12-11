@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopEase Orders (admin)</title>
+<style>
+  :root { --green-900:#14573a; --green-700:#1b6e46; --green-200:#c9e8d6; --green-50:#f4faf7;
+          --ink:#1c2b24; --ink-soft:#5b6b62; --line:#dbe7e0; --danger:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--green-50); }
+  header { background:var(--green-900); color:#fff; padding:14px 20px; display:flex; gap:12px; align-items:center; }
+  header h1 { font-size:18px; margin:0; flex:1; }
+  header a { color:#cdeedd; font-size:14px; }
+  main { max-width:1050px; margin:20px auto; padding:0 16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  .card h2 { font-size:16px; margin:0 0 10px; color:var(--green-900); }
+  input, select, button { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  button { background:var(--green-700); color:#fff; border-color:var(--green-700); cursor:pointer; }
+  button:hover { background:var(--green-900); }
+  button.ghost { background:#fff; color:var(--green-700); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { color:var(--ink-soft); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .badge { padding:2px 8px; border-radius:99px; background:var(--green-200); color:var(--green-900); font-size:12px; white-space:nowrap; }
+  .badge.cancelled { background:#f6d9d6; color:var(--danger); }
+  .msg { margin:8px 0 0; font-size:14px; }
+  .msg.err { color:var(--danger); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
+  .wrap { overflow-x:auto; }
+</style>
+</head>
+<body>
+<header><h1>ShopEase Orders (admin)</h1><a href="/shop">Shop</a> <a href="/">Chatbot</a></header>
+<main>
+  <section class="card" id="login">
+    <h2>Admin key</h2>
+    <div class="row">
+      <input id="key" type="password" placeholder="ADMIN_KEY" autocomplete="off">
+      <button id="enter">Open orders</button>
+    </div>
+    <p class="msg" id="loginMsg"></p>
+  </section>
+
+  <section class="card" id="newCard" hidden>
+    <h2>Create a new order</h2>
+    <div class="grid">
+      <input id="nName" placeholder="Customer name">
+      <input id="nEmail" placeholder="Customer email">
+      <input id="nCity" placeholder="City">
+      <input id="nItem" placeholder="Item name">
+      <input id="nQty" type="number" min="1" value="1" placeholder="Qty">
+      <input id="nPrice" type="number" min="0" step="0.01" placeholder="Unit price">
+    </div>
+    <div class="row" style="margin-top:10px"><button id="create">Create order</button></div>
+    <p class="msg" id="newMsg"></p>
+  </section>
+
+  <section class="card" id="listCard" hidden>
+    <h2>Orders (change a status, then ask the chatbot about it)</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Order</th><th>Customer</th><th>Email</th><th>Items</th><th>Status</th><th>Change status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="row" style="margin-top:10px"><button class="ghost" id="reset">Reset demo data</button></div>
+    <p class="msg" id="listMsg"></p>
+  </section>
+</main>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let key = "";
+  let statuses = [];
+  try { key = sessionStorage.getItem("adminKey") || ""; } catch (e) {}
+
+  async function api(path, options) {
+    const res = await fetch(path, Object.assign({}, options, {
+      headers: Object.assign({ "Content-Type": "application/json", "X-Admin-Key": key },
+                             (options && options.headers) || {})
+    }));
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.detail || ("Error " + res.status));
+    return body;
+  }
+
+  function text(value) { return document.createTextNode(String(value)); }
+
+  async function load() {
+    try {
+      const data = await api("/api/admin/orders");
+      statuses = data.statuses;
+      $("login").hidden = true; $("newCard").hidden = false; $("listCard").hidden = false;
+      const rows = $("rows"); rows.textContent = "";
+      data.orders.forEach((o) => {
+        const tr = document.createElement("tr");
+        const cells = [o.id, o.name, o.email,
+                       o.items.map((i) => i.qty + " x " + i.name).join(", ")];
+        cells.forEach((c) => { const td = document.createElement("td"); td.appendChild(text(c)); tr.appendChild(td); });
+
+        const tdBadge = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "badge" + (o.status === "cancelled" ? " cancelled" : "");
+        badge.appendChild(text(o.status.replace(/_/g, " ")));
+        tdBadge.appendChild(badge); tr.appendChild(tdBadge);
+
+        const tdAct = document.createElement("td");
+        const sel = document.createElement("select");
+        statuses.forEach((s) => {
+          const opt = document.createElement("option");
+          opt.value = s; opt.appendChild(text(s.replace(/_/g, " ")));
+          if (s === o.status) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        const btn = document.createElement("button");
+        btn.className = "ghost"; btn.appendChild(text("Update"));
+        btn.addEventListener("click", async () => {
+          try {
+            await api("/api/admin/orders/" + encodeURIComponent(o.id) + "/status",
+                      { method: "POST", body: JSON.stringify({ status: sel.value, note: "Updated by shop admin" }) });
+            $("listMsg").className = "msg"; $("listMsg").textContent = o.id + " is now " + sel.value.replace(/_/g, " ") + ".";
+            load();
+          } catch (e) { $("listMsg").className = "msg err"; $("listMsg").textContent = e.message; }
+        });
+        const wrap = document.createElement("div"); wrap.className = "row";
+        wrap.appendChild(sel); wrap.appendChild(btn); tdAct.appendChild(wrap); tr.appendChild(tdAct);
+        rows.appendChild(tr);
+      });
+    } catch (e) {
+      $("login").hidden = false; $("newCard").hidden = true; $("listCard").hidden = true;
+      $("loginMsg").className = "msg err"; $("loginMsg").textContent = e.message;
+    }
+  }
+
+  $("enter").addEventListener("click", () => {
+    key = $("key").value.trim();
+    try { sessionStorage.setItem("adminKey", key); } catch (e) {}
+    load();
+  });
+  $("key").addEventListener("keydown", (e) => { if (e.key === "Enter") $("enter").click(); });
+
+  $("reset").addEventListener("click", async () => {
+    if (!confirm("Delete ALL orders (including ones you created) and restore the sample orders?")) return;
+    try { await api("/api/admin/reset", { method: "POST" }); $("listMsg").className = "msg"; $("listMsg").textContent = "Demo data restored."; load(); }
+    catch (e) { $("listMsg").className = "msg err"; $("listMsg").textContent = e.message; }
+  });
+
+  $("create").addEventListener("click", async () => {
+    const msg = $("newMsg");
+    try {
+      const order = await api("/api/admin/orders", { method: "POST", body: JSON.stringify({
+        name: $("nName").value, email: $("nEmail").value, city: $("nCity").value,
+        items: [{ name: $("nItem").value, qty: Number($("nQty").value || 1), price: Number($("nPrice").value) }]
+      })});
+      msg.className = "msg"; msg.textContent = "Created " + order.id + ". Ask the chatbot to track it with the email you entered.";
+      load();
+    } catch (e) { msg.className = "msg err"; msg.textContent = e.message; }
+  });
+
+  if (key) load();
+})();
+</script>
+</body>
+</html>

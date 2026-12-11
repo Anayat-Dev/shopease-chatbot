@@ -188,6 +188,55 @@ const WELCOME =
     });
     return card;
   }
+  // ---- order card: paste this function above renderMessage() in frontend/script.js ----
+  function fmtDate(value, withTime) {
+    const d = new Date(value);
+    if (isNaN(d)) return value || "";
+    const opts = { day: "numeric", month: "short", year: "numeric" };
+    if (withTime) { opts.hour = "2-digit"; opts.minute = "2-digit"; }
+    return d.toLocaleString(undefined, opts);
+  }
+
+  function renderOrder(o) {
+    const card = el("div", "order");
+
+    const head = el("div", "order__head");
+    head.appendChild(el("span", "order__id", "Order " + o.id));
+    head.appendChild(el("span", "order__badge order__badge--" + o.status, o.status_label));
+    card.appendChild(head);
+
+    [["Placed", fmtDate(o.placed_at)],
+     ["Carrier", o.carrier],
+     ["Tracking", o.tracking_number],
+     ["Expected", o.eta ? fmtDate(o.eta) : null],
+     ["Ship to", o.city]].forEach(([k, v]) => {
+      if (!v) return;
+      const row = el("div", "order__row");
+      row.appendChild(el("span", "order__key", k));
+      row.appendChild(el("span", "", v));
+      card.appendChild(row);
+    });
+
+    const items = el("div", "order__items");
+    (o.items || []).forEach((i) => {
+      const row = el("div", "order__item");
+      row.appendChild(el("span", "", i.qty + " x " + i.name));
+      row.appendChild(el("span", "", (i.price * i.qty).toFixed(2)));
+      items.appendChild(row);
+    });
+    const total = el("div", "order__item");
+    total.appendChild(el("strong", "", "Total (" + o.currency + ")"));
+    total.appendChild(el("strong", "", Number(o.total).toFixed(2)));
+    items.appendChild(total);
+    card.appendChild(items);
+
+    const list = el("ul", "order__timeline");
+    (o.events || []).forEach((e) => {
+      list.appendChild(el("li", "order__event", fmtDate(e.ts, true) + ": " + e.note));
+    });
+    card.appendChild(list);
+    return card;
+  }
 
   function renderMessage(m, animate) {
     const row = el("div", "msg msg--" + m.role + (animate ? " is-new" : ""));
@@ -201,6 +250,7 @@ const WELCOME =
     const col = el("div", "msg__col");
         col.appendChild(el("div", "bubble", m.text));
     if (m.ticket) col.appendChild(renderTicket(m.ticket));
+    if (m.order) col.appendChild(renderOrder(m.order));
     groupsFor(m).forEach((g) => col.appendChild(renderGroup(g)));
 
     if (m.handover) {
@@ -241,6 +291,7 @@ const WELCOME =
   // ------------------------------------------------------------ chat flow
     function botFromResponse(d, question) {
     const m = {
+      order: d.order || null,
       role: "bot",
       text: d.reply || "Sorry, something went wrong.",
       ts: Date.now(),

@@ -5,6 +5,7 @@ description = "Retrieval-based FAQ chatbot (sample data)"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi==0.162.5",
+    "psycopg[binary]>=3.2",
     "uvicorn==0.54.0",
     "pydantic==2.14.3",
     "scikit-learn==1.9.1",

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopEase Store</title>
+<style>
+  :root { --green-900:#14573a; --green-700:#1b6e46; --green-500:#2fa36b; --green-200:#c9e8d6; --green-50:#f4faf7;
+          --ink:#1c2b24; --ink-soft:#5b6b62; --line:#dbe7e0; --danger:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--green-50); }
+  header { background:var(--green-900); color:#fff; padding:14px 20px; display:flex; align-items:center; gap:16px; }
+  header h1 { font-size:19px; margin:0; flex:1; }
+  header a { color:#cdeedd; text-decoration:none; font-size:14px; }
+  header a:hover { text-decoration:underline; }
+  main { max-width:1100px; margin:20px auto; padding:0 16px; display:grid; grid-template-columns:1fr 340px; gap:20px; align-items:start; }
+  @media (max-width: 860px) { main { grid-template-columns:1fr; } }
+  h2 { font-size:17px; margin:0 0 12px; color:var(--green-900); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .product { display:flex; flex-direction:column; gap:6px; }
+  .product .name { font-weight:600; }
+  .product .blurb { color:var(--ink-soft); font-size:13px; flex:1; }
+  .product .price { font-weight:650; color:var(--green-700); }
+  button, input { font:inherit; }
+  button { padding:8px 12px; border-radius:8px; border:1px solid var(--green-700); background:var(--green-700); color:#fff; cursor:pointer; }
+  button:hover { background:var(--green-900); }
+  button.ghost { background:#fff; color:var(--green-700); }
+  button:disabled { opacity:.5; cursor:default; }
+  input { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; margin-bottom:8px; }
+  .line { display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .line .t { flex:1; }
+  .line button { padding:2px 8px; }
+  .total { display:flex; justify-content:space-between; font-weight:650; margin:10px 0; }
+  .msg { font-size:14px; margin:8px 0 0; }
+  .msg.err { color:var(--danger); }
+  .done { border-left:4px solid var(--green-700); }
+  .done code { background:var(--green-50); border:1px solid var(--green-200); padding:2px 6px; border-radius:6px; }
+  .empty { color:var(--ink-soft); font-size:14px; }
+  aside { position:sticky; top:12px; }
+  /* chat widget */
+  .chat-fab { position:fixed; right:20px; bottom:20px; z-index:20; padding:12px 18px; border-radius:999px;
+              box-shadow:0 6px 18px rgba(20,87,58,.28); font-weight:600; }
+  .chat-panel { position:fixed; right:20px; bottom:20px; z-index:30; width:390px; height:min(620px, calc(100vh - 40px));
+                background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden;
+                box-shadow:0 14px 40px rgba(20,87,58,.28); display:flex; flex-direction:column; }
+  .chat-panel[hidden] { display:none; }
+  .chat-panel__bar { background:var(--green-900); color:#fff; padding:10px 14px; display:flex; align-items:center; gap:8px; }
+  .chat-panel__bar span { flex:1; font-weight:600; }
+  .chat-panel__bar button { background:transparent; border:0; color:#fff; font-size:20px; line-height:1; padding:0 4px; }
+  .chat-panel iframe { flex:1; width:100%; border:0; }
+  @media (max-width: 520px) { .chat-panel { right:0; bottom:0; width:100%; height:100%; border-radius:0; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>ShopEase Store</h1>
+  <a href="/shop">Shop</a>
+  <a href="#" id="navChat">Chat with us</a>
+  <a href="/admin">Admin</a>
+</header>
+<main>
+  <section>
+    <h2>Products</h2>
+    <div class="grid" id="products"></div>
+  </section>
+
+  <aside>
+    <div class="card" id="cartCard">
+      <h2>Your cart</h2>
+      <div id="lines"><p class="empty">Your cart is empty.</p></div>
+      <div class="total"><span>Total</span><span id="total">0.00</span></div>
+      <input id="name" placeholder="Full name" autocomplete="name">
+      <input id="email" type="email" placeholder="Email address" autocomplete="email">
+      <input id="city" placeholder="City" autocomplete="address-level2">
+      <button id="place" disabled>Place order</button>
+      <p class="msg" id="msg"></p>
+    </div>
+
+    <div class="card done" id="done" hidden>
+      <h2>Order placed</h2>
+      <p>Your order number is <strong id="doneId"></strong>.</p>
+      <p>To track it, paste this message in the chat (the button below copies it and opens the chat):<br><code id="doneText"></code></p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap">
+        <button class="ghost" id="copy">Copy message</button>
+        <button id="openChat">Copy and open chat</button>
+      </div>
+      <p class="msg" id="copyMsg"></p>
+    </div>
+  </aside>
+</main>
+
+<button class="chat-fab" id="chatFab" aria-label="Open the chatbot">Chat with us</button>
+<div class="chat-panel" id="chatPanel" hidden role="dialog" aria-label="ShopEase assistant">
+  <div class="chat-panel__bar"><span>ShopEase Assistant</span><button id="chatClose" aria-label="Close chat">&times;</button></div>
+  <iframe id="chatFrame" title="ShopEase chatbot"></iframe>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const cart = new Map();          // product id -> qty
+  let products = [], currency = "USD";
+
+  function openChat() {
+    const frame = $("chatFrame");
+    if (!frame.getAttribute("src")) frame.setAttribute("src", "/");
+    $("chatPanel").hidden = false; $("chatFab").hidden = true;
+  }
+  function closeChat() { $("chatPanel").hidden = true; $("chatFab").hidden = false; }
+  $("chatFab").addEventListener("click", openChat);
+  $("navChat").addEventListener("click", (e) => { e.preventDefault(); openChat(); });
+  $("chatClose").addEventListener("click", closeChat);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeChat(); });
+
+  function money(n) { return n.toFixed(2); }
+  function add(el, tag, cls, txt) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt !== undefined) n.textContent = txt;
+    el.appendChild(n); return n;
+  }
+
+  function renderProducts() {
+    const grid = $("products"); grid.textContent = "";
+    products.forEach((p) => {
+      const card = add(grid, "div", "card product");
+      add(card, "div", "name", p.name);
+      add(card, "div", "blurb", p.blurb);
+      add(card, "div", "price", currency + " " + money(p.price));
+      const b = add(card, "button", "", "Add to cart");
+      b.addEventListener("click", () => { cart.set(p.id, Math.min(10, (cart.get(p.id) || 0) + 1)); renderCart(); });
+    });
+  }
+
+  function renderCart() {
+    const box = $("lines"); box.textContent = "";
+    let total = 0;
+    if (!cart.size) add(box, "p", "empty", "Your cart is empty.");
+    cart.forEach((qty, id) => {
+      const p = products.find((x) => x.id === id); total += p.price * qty;
+      const row = add(box, "div", "line");
+      add(row, "span", "t", qty + " x " + p.name);
+      add(row, "span", "", money(p.price * qty));
+      const minus = add(row, "button", "ghost", "-");
+      minus.addEventListener("click", () => { qty > 1 ? cart.set(id, qty - 1) : cart.delete(id); renderCart(); });
+    });
+    $("total").textContent = currency + " " + money(total);
+    $("place").disabled = !cart.size;
+  }
+
+  $("place").addEventListener("click", async () => {
+    const msg = $("msg"); msg.className = "msg"; msg.textContent = "";
+    $("place").disabled = true;
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: $("name").value, email: $("email").value, city: $("city").value,
+          items: Array.from(cart, ([id, qty]) => ({ id, qty }))
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Please check your details.");
+      const text = "track order " + data.order_id + " " + $("email").value.trim();
+      $("doneId").textContent = data.order_id;
+      $("doneText").textContent = text;
+      $("done").hidden = false;
+      $("copy").onclick = async () => {
+        try { await navigator.clipboard.writeText(text); $("copyMsg").textContent = "Copied. Paste it in the chatbot."; }
+        catch (e) { $("copyMsg").textContent = "Select the text above and copy it."; }
+      };
+      $("openChat").onclick = async () => {
+        try { await navigator.clipboard.writeText(text); } catch (e) { /* user can copy by hand */ }
+        openChat();
+      };
+      cart.clear(); renderCart();
+      msg.textContent = "Thank you, your order total was " + currency + " " + money(data.total) + ".";
+    } catch (e) {
+      msg.className = "msg err"; msg.textContent = e.message;
+    } finally { $("place").disabled = !cart.size; }
+  });
+
+  fetch("/api/products").then((r) => r.json()).then((d) => {
+    products = d.products; currency = d.currency; renderProducts(); renderCart();
+  }).catch(() => { $("products").textContent = "Could not load products."; });
+})();
+</script>
+</body>
+</html>
