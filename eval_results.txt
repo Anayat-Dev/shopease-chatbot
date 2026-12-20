@@ -102,7 +102,7 @@ Misses and wrong answers (62):
       expected FAQ049 | got status=suggest, best=FAQ048, conf=0.293
   [paraphrase] 'can I pay a little each month'
       expected FAQ050 | got status=suggest, best=FAQ050, conf=0.462
-  [paraphrase] 'I received a ShopEase voucher, how do I use it'
+  [paraphrase] 'I received a ChatEase voucher, how do I use it'
       expected FAQ051 | got status=suggest, best=FAQ051, conf=0.48
   [paraphrase] 'do I have to sign up before I can buy'
       expected FAQ052 | got status=suggest, best=FAQ052, conf=0.588

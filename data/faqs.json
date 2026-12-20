@@ -1,5 +1,5 @@
 {
-  "store": "ShopEase",
+  "store": "ChatEase",
   "disclaimer": "SAMPLE DATA: all policies below are fictional and for academic demonstration only. They are not verified business information.",
   "faqs": [
     {
@@ -186,7 +186,7 @@
       "id": "FAQ026",
       "category": "Products & Warranty",
       "question": "Are your products authentic?",
-      "answer": "Yes. All ShopEase products are sourced directly from brands or authorised distributors, and we stand behind their authenticity.",
+      "answer": "Yes. All ChatEase products are sourced directly from brands or authorised distributors, and we stand behind their authenticity.",
       "variants": ["are items genuine", "do you sell original products", "is this a fake or original", "are your goods real", "authentic brand guarantee"]
     },
     {
@@ -222,7 +222,7 @@
       "id": "FAQ031",
       "category": "Contact & Support",
       "question": "How can I contact customer support?",
-      "answer": "You can reach us through this chat, by email at support@shopease.example, or by phone at +00 000 0000000. Please keep your order number handy.",
+      "answer": "You can reach us through this chat, by email at support@chatease.example, or by phone at +00 000 0000000. Please keep your order number handy.",
       "variants": ["contact details", "support email", "customer service phone number", "how do I reach you", "get in touch with the team"]
     },
     {
@@ -244,14 +244,14 @@
       "id": "FAQ034",
       "category": "Contact & Support",
       "question": "Do you have a physical store?",
-      "answer": "ShopEase is an online-only store, so we don't have walk-in shops. Our warehouse isn't open to the public, but our support team is happy to help online.",
+      "answer": "ChatEase is an online-only store, so we don't have walk-in shops. Our warehouse isn't open to the public, but our support team is happy to help online.",
       "variants": ["where is your shop located", "can I visit your store", "do you have a showroom", "store address", "pick up in person"]
     },
     {
       "id": "FAQ035",
       "category": "Contact & Support",
       "question": "How do I make a complaint or give feedback?",
-      "answer": "We'd love to hear from you. Use the feedback buttons in this chat, or email feedback@shopease.example. Complaints are acknowledged within 2 business days.",
+      "answer": "We'd love to hear from you. Use the feedback buttons in this chat, or email feedback@chatease.example. Complaints are acknowledged within 2 business days.",
       "variants": ["file a complaint", "I want to report a problem", "leave a review about service", "share my experience", "unhappy with service"]
     },
         {
@@ -363,7 +363,7 @@
       "id": "FAQ051",
       "category": "Payments",
       "question": "Do you accept gift cards?",
-      "answer": "Yes. Enter your ShopEase gift card code in the Gift Card box at checkout. A gift card can be combined with one other payment method but not with a discount code.",
+      "answer": "Yes. Enter your ChatEase gift card code in the Gift Card box at checkout. A gift card can be combined with one other payment method but not with a discount code.",
       "variants": ["use a gift voucher", "redeem a gift card", "pay with gift card balance", "where do I put my gift card number", "do gift certificates work"]
     },
     {
@@ -398,7 +398,7 @@
       "id": "FAQ056",
       "category": "Products & Warranty",
       "question": "Do you offer bulk or wholesale orders?",
-      "answer": "For orders of 20 or more units we offer bulk pricing. Email wholesale@shopease.example with the products and quantities and we'll reply within 2 business days.",
+      "answer": "For orders of 20 or more units we offer bulk pricing. Email wholesale@chatease.example with the products and quantities and we'll reply within 2 business days.",
       "variants": ["buy in large quantities", "wholesale pricing", "discount for bulk purchase", "corporate order of many items", "ordering in volume"]
     },
     {
@@ -412,8 +412,8 @@
       "id": "FAQ058",
       "category": "Contact & Support",
       "question": "Do you have a mobile app?",
-      "answer": "ShopEase doesn't have a mobile app yet. Our website works on phones and tablets, and you can add it to your home screen for quick access.",
-      "variants": ["is there an app for android", "download your iPhone app", "shop from my phone", "ShopEase application", "app store link"]
+      "answer": "ChatEase doesn't have a mobile app yet. Our website works on phones and tablets, and you can add it to your home screen for quick access.",
+      "variants": ["is there an app for android", "download your iPhone app", "shop from my phone", "ChatEase application", "app store link"]
     },
     {
       "id": "FAQ059",
@@ -426,7 +426,7 @@
       "id": "FAQ060",
       "category": "Contact & Support",
       "question": "How do I report a problem with the website?",
-      "answer": "Email support@shopease.example with a screenshot, the page you were on and your browser or device. This helps us fix it faster.",
+      "answer": "Email support@chatease.example with a screenshot, the page you were on and your browser or device. This helps us fix it faster.",
       "variants": ["website not loading", "the site is broken", "error at checkout page", "button doesn't work on your site", "report a bug"]
     }
   ]

@@ -58,7 +58,7 @@
     {"q": "does the listed price already cover tax", "expect": "FAQ048", "type": "paraphrase"},
     {"q": "I see two payments on my bank statement for the same purchase", "expect": "FAQ049", "type": "paraphrase"},
     {"q": "can I pay a little each month", "expect": "FAQ050", "type": "paraphrase"},
-    {"q": "I received a ShopEase voucher, how do I use it", "expect": "FAQ051", "type": "paraphrase"},
+    {"q": "I received a ChatEase voucher, how do I use it", "expect": "FAQ051", "type": "paraphrase"},
     {"q": "do I have to sign up before I can buy", "expect": "FAQ052", "type": "paraphrase"},
     {"q": "how can I add extra protection to my login", "expect": "FAQ053", "type": "paraphrase"},
     {"q": "the email to change my password never showed up", "expect": "FAQ054", "type": "paraphrase"},

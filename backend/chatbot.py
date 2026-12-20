@@ -29,10 +29,10 @@ REPLIES = {
     "fallback": ("Sorry, I don't have an answer for that. You can rephrase your "
                  "question, or I can pass you to a human agent."),
     "empty": "Please type your question and I'll do my best to help.",
-    "greeting": ("Hi! I'm the ShopEase assistant. I can help with orders, shipping, "
+    "greeting": ("Hi! I'm the ChatEase assistant. I can help with orders, shipping, "
                  "returns, payments and your account. What would you like to know?"),
     "thanks": "You're welcome! Is there anything else I can help you with?",
-    "goodbye": "Thanks for chatting with ShopEase. Have a great day!",
+    "goodbye": "Thanks for chatting with ChatEase. Have a great day!",
 }
 
 # ------------------------------------------------------------ rule-based intents

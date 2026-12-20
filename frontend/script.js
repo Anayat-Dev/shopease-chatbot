@@ -10,7 +10,7 @@
   const STORAGE_KEY = "shopease-chat-v1";
 const AGENT_QUESTION = "Talk to an agent";  
 const WELCOME =
-    "Hi! I'm the ShopEase assistant. I can help with orders, shipping, " +
+    "Hi! I'm the ChatEase assistant. I can help with orders, shipping, " +
     "returns, payments and your account. Pick a question below or type your own.";
   const STARTERS = [
     "How can I track my order?",
