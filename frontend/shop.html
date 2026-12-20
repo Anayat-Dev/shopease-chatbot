@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShopEase Store</title>
+<link rel="icon" type="image/svg+xml" href="/static/assets/chatease-icon.svg">
 <style>
   :root { --green-900:#14573a; --green-700:#1b6e46; --green-500:#2fa36b; --green-200:#c9e8d6; --green-50:#f4faf7;
           --ink:#1c2b24; --ink-soft:#5b6b62; --line:#dbe7e0; --danger:#b3261e; }
@@ -38,6 +39,8 @@
   .done code { background:var(--green-50); border:1px solid var(--green-200); padding:2px 6px; border-radius:6px; }
   .empty { color:var(--ink-soft); font-size:14px; }
   aside { position:sticky; top:12px; }
+  .pb { max-width:1100px; margin:8px auto 90px; padding:0 16px; color:var(--ink-soft); font-size:13px; display:flex; align-items:center; gap:8px; }
+  .chat-panel__bar img { display:block; }
   /* chat widget */
   .chat-fab { position:fixed; right:20px; bottom:20px; z-index:20; padding:12px 18px; border-radius:999px;
               box-shadow:0 6px 18px rgba(20,87,58,.28); font-weight:600; }
@@ -89,11 +92,12 @@
     </div>
   </aside>
 </main>
+<footer class="pb">Customer support chat powered by <img src="/static/assets/chatease-logo-horizontal.svg" alt="ChatEase" height="22"></footer>
 
 <button class="chat-fab" id="chatFab" aria-label="Open the chatbot">Chat with us</button>
-<div class="chat-panel" id="chatPanel" hidden role="dialog" aria-label="ShopEase assistant">
-  <div class="chat-panel__bar"><span>ShopEase Assistant</span><button id="chatClose" aria-label="Close chat">&times;</button></div>
-  <iframe id="chatFrame" title="ShopEase chatbot"></iframe>
+<div class="chat-panel" id="chatPanel" hidden role="dialog" aria-label="ChatEase assistant">
+  <div class="chat-panel__bar"><img src="/static/assets/chatease-icon.svg" alt="" width="22" height="22"><span>ChatEase Assistant</span><button id="chatClose" aria-label="Close chat">&times;</button></div>
+  <iframe id="chatFrame" title="ChatEase chatbot"></iframe>
 </div>
 
 <script>
